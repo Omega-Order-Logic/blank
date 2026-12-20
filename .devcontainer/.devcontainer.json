@@ -1,16 +1,21 @@
 {
-  "name": "Codespaces with KasmVNC (Audio Enabled)",
+  "name": "Codespaces High-Speed Desktop (WebRTC Audio + Video)",
   "build": {
     "dockerfile": "Dockerfile"
   },
-  "forwardPorts": [ 8444 ],
+  "overrideCommand": false,
+  "runArgs": [
+    "--shm-size=2gb"
+  ],
+  "forwardPorts": [
+    3000
+  ],
   "portsAttributes": {
-    "8444": {
-      "label": "KasmVNC Desktop",
-      "protocol": "https",
+    "3000": {
+      "label": "Webtop Desktop (Video + Audio)",
+      "protocol": "http",
       "onAutoForward": "openBrowser"
     }
   },
-  "postStartCommand": "/usr/local/bin/start-kasmvnc.sh",
-  "remoteUser": "vscode"
+  "remoteUser": "abc"
 }
