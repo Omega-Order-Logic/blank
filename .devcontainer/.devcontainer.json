@@ -1,0 +1,16 @@
+{
+  "name": "Codespaces with KasmVNC (Audio Enabled)",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "forwardPorts": [ 8444 ],
+  "portsAttributes": {
+    "8444": {
+      "label": "KasmVNC Desktop",
+      "protocol": "https",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": "/usr/local/bin/start-kasmvnc.sh",
+  "remoteUser": "vscode"
+}
